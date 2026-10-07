@@ -1,0 +1,23 @@
+# Usar una versión ligera de Node.js
+FROM node:18-alpine
+
+# Habilitar pnpm (viene integrado en Node mediante corepack)
+RUN corepack enable
+
+# Crear y establecer el directorio de trabajo
+WORKDIR /app
+
+# Copiar package.json y el lockfile de pnpm
+COPY package.json pnpm-lock.yaml ./
+
+# Instalar dependencias (frozen-lockfile asegura que use exactamente las versiones del lock)
+RUN pnpm install --frozen-lockfile
+
+# Copiar el resto del código de la aplicación
+COPY . .
+
+# Exponer el puerto
+EXPOSE 3000
+
+# Comando para iniciar la aplicación
+CMD ["pnpm", "start"]

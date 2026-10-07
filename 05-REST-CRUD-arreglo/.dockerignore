@@ -1,0 +1,18 @@
+# Dependencias (¡CRÍTICO ignorarlo!)
+node_modules
+.pnpm-store
+
+# Archivos de log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Variables de entorno y control de versiones
+.env
+.git
+.gitignore
+
+# Archivos de Docker (opcional, pero buena práctica)
+Dockerfile
+.dockerignore
