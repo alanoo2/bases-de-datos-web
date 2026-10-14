@@ -1,24 +1,16 @@
 {
-  "name": "Tarea-3",
+  "name": "tarea-3",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "server.js",
   "scripts": {
     "dev": "node --watch server.js",
-    "test": "node server.js"
+    "start": "node server.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "devEngines": {
-    "packageManager": {
-      "name": "pnpm",
-      "version": "12.9.1",
-      "onFail": "download"
-    }
-  },
-  "packageManager": "pnpm@12.9.1",
   "dependencies": {
-    "express": "^5.2.1"
+    "express": "^5.3.0"
   }
 }
