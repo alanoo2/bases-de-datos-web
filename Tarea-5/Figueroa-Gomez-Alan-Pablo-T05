@@ -1,0 +1,153 @@
+{
+  "info": {
+    "_postman_id": "d0935589-9845-4d05-b50f-c504a088b4e0",
+    "name": "My Collection",
+    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "58709518",
+    "_collection_link": "https://go.postman.co/collection/58709518-d0935589-9845-4d05-b50f-c504a088b4e0?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Get data",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\n    pm.response.to.have.status(200);\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "localhost:3000/",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            ""
+          ]
+        },
+        "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+      },
+      "response": []
+    },
+    {
+      "name": "localhost:3000/videogames",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "localhost:3000/videogames",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "videogames"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "localhost:3000/videogames/2",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "localhost:3000/videogames/2",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "videogames",
+            "2"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "localhost:3000/videogames",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Minecraft\",\r\n    \"genre\": [\"Adventure\", \"Survival\", \"Sandbox\"],\r\n    \"company\": \"Mojang\",\r\n    \"author\": \"Alan\",\r\n    \"releaseDate\": \"2011-11-18\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:4000/videogames",
+          "host": [
+            "localhost"
+          ],
+          "port": "4000",
+          "path": [
+            "videogames"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "localhost:3000/videogames/2",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Roblox\",\r\n    \"genre\": [\"Action\", \"Adventure\", \"Rol\"],\r\n    \"company\": \"Roblox Corporation\",\r\n    \"postAuthor\": \"Alan\",\r\n    \"releaseDate\": \"2006-09-01\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:3000/videogames/2",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "videogames",
+            "2"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "localhost:3000/videogames/2",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "localhost:3000/videogames/2",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "videogames",
+            "2"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
