@@ -1,7 +1,6 @@
 # Bases de datos WEB (PRACTICAS)
 Este repositorio es para llevar un control de mis practicas de la materia "Bases de datos web". 
 
-------------------------
 
 ## 1. Fundamentos de JavaScript
 - En esta seccion repasamos fundamentos de programacion con el lenguaje de JavaScript.
