@@ -4,6 +4,10 @@ const path = require('path');
 const cookieParser = require('cookie-parser');
 const logger = require('morgan');
 
+// importar paquete para el paso de mensajes de error
+const cookieSession = require('cookie-session')
+const flash = require('connect-flash')
+
 const indexRouter = require('./routes/rootRoutes');
 const usersRouter = require('./routes/users');
 const postRouter = require('./routes/postRoutes')
@@ -19,6 +23,20 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
+
+// Activar la sesion de usuario para guardar en el cliente en una cookie los
+// mensajes de error y los datos capturados previamente para el usuario
+app.use(
+  cookieSession({
+    name: 'cookieSession',
+    secret: 'process.env.COOKIE_SESSION_SECRET',
+    resave: false,
+    saveUnitialized: false
+  })
+)
+
+// Activar middleware de flash para el paso de informacion entre funciones
+app.use(flash())
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);

@@ -7,11 +7,17 @@ const Schema = mongoose.Schema
 const blogPostSchema = new Schema({
     title: {
         type: String,
-        required: true
+        required: [true, 'Please provide a post title'],
+        minlength: [3, "Title must have at least 3 characters"],
+        maxlength: [150, "Title must be at most 150 characters long"],
+        trim: true,
     },
     content: {
         type: String,
-        required: true
+        required: [true, 'Please provide some content'],
+        minlength: [10, "Title must have at least 10 characters"],
+        maxlength: [20000, "Title must be at most 20,000 characters long"],
+        trim: true,
     },
     author: {
         type: String,

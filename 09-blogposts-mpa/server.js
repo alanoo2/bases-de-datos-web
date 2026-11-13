@@ -4,6 +4,8 @@
  * Module dependencies.
  */
 
+require('dotenv').config() // VARIABLES DE ENTORNO
+
 const app = require('./app');
 const debug = require('debug')('09-blogposts-mpa:server');
 const http = require('http');
@@ -37,7 +39,7 @@ function normalizePort(val) {
 }
 
 // CONECTAR A LA BASE DE DATOS
-mongoose.connect('mongodb://localhost:27017/blogpostsdb')
+mongoose.connect(process.env.LOCAL_DB)
 .then(() => {
   console.log('Connected to MongoDB server')
 }).then(() => {
