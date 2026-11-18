@@ -91,8 +91,6 @@ app.post(('/blogposts'), async (req, res) => {
         if(content) content = content.trim()
         if(author) author = author.trim()
         
-        console.log({ title, content, author })
-
         /** Verificar si falta algun dato o si alguno de los datos es la cadena vacia */
         if (!title || !content || !author)
             return res.status(400).json( {message : "Datos incompletos"} )
