@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include('partials/head') %>
+
+  <body>
+    <!-- Navigation-->
+    <%- include('partials/navbar') %>
+    <!-- Page Header-->
+    <header
+      class="masthead"
+      style="background-image: url('/')"
+    >
+      <div class="container position-relative px-4 px-lg-5">
+        <div class="row gx-4 gx-lg-5 justify-content-center">
+          <div class="col-md-10 col-lg-8 col-xl-7">
+            <div class="page-heading">
+              <h1>Login</h1>
+              <span class="subheading">Coming back? Welcome!</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <!-- Main Content-->
+    <main class="mb-4">
+      <div class="container px-4 px-lg-5">
+        <div class="row gx-4 gx-lg-5 justify-content-center">
+          <div class="col-md-10 col-lg-8 col-xl-7">
+            <p>
+              Coming back? Welcome!
+            </p>
+
+            <!-- ERROR -->
+            <% if (validationErrors && validationErrors.length) { %>
+                <ul class="list-group">
+                    <% validationErrors.forEach(e => { %>
+                        <li class="list-group-item list-group-item-danger"> <%= e %> </li>
+                    <% }) %>
+                </ul>
+            <% } %>
+
+            <div class="my-5">
+              <form id="contactForm" action="/users/signin" method="POST" data-sb-form-api-token="API_TOKEN">
+                
+                <div class="form-floating">
+                  <input
+                  name="email"
+                    class="form-control"
+                    id="email"
+                    type="email"
+                    placeholder="Enter your email..."
+                    data-sb-validations="required,email"
+                    value="<%= email %>"
+                  />
+                  <label for="email">Email address</label>
+                </div>
+                <div class="form-floating">
+                  <input
+                    name="password"
+                    class="form-control"
+                    id="password"
+                    type="password"
+                    placeholder="Enter your phone number..."
+                    data-sb-validations="required"
+                  />
+                  <label for="password">Password</label>
+                </div>
+              
+                <br />
+                <!-- Submit Button-->
+                <button
+                  class="btn btn-primary text-uppercase"
+                  id="submitButton"
+                  type="submit"
+                >
+                  Send
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <!-- Footer-->
+    <%- include('partials/footer') %>
+    <!-- Bootstrap core JS-->
+    <%- include('partials/scripts') %>
+  </body>
+</html>

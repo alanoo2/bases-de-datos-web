@@ -9,7 +9,7 @@ const cookieSession = require('cookie-session')
 const flash = require('connect-flash')
 
 const indexRouter = require('./routes/rootRoutes');
-const usersRouter = require('./routes/users');
+const usersRouter = require('./routes/usersRoutes');
 const postRouter = require('./routes/postRoutes')
 
 const app = express();
