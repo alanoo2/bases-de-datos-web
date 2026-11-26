@@ -87,6 +87,6 @@ exports.signin = async (req, res, next) => {
         // Guardar informacion en la memoria flash
         req.flash('data', req.body)
 
-        res.redirect(303, '/users/new')
+        res.redirect(303, '/users/login')
     }
 }

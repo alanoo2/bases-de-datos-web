@@ -1,0 +1,8 @@
+<!-- ERROR -->
+<% if (validationErrors && validationErrors.length) { %>
+    <ul class="list-group">
+        <% validationErrors.forEach(e => { %>
+            <li class="list-group-item list-group-item-danger"> <%= e %> </li>
+        <% }) %>
+    </ul>
+<% } %>
