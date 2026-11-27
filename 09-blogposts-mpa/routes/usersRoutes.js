@@ -10,4 +10,6 @@ router.get('/login', userController.getLogin)
 router.post('/signin', authController.signin)
 router.post('/signup', authController.signup)
 
+router.get('/logout', authController.logout)
+
 module.exports = router;

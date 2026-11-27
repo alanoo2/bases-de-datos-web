@@ -11,6 +11,8 @@ const flash = require('connect-flash')
 const indexRouter = require('./routes/rootRoutes');
 const usersRouter = require('./routes/usersRoutes');
 const postRouter = require('./routes/postRoutes')
+// importar controladores de autenticacion y autorizacion
+const authController = require('./controllers/authControllers')
 
 const app = express();
 
@@ -37,6 +39,10 @@ app.use(
 
 // Activar middleware de flash para el paso de informacion entre funciones
 app.use(flash())
+
+// Activar miidleware para verificar si el usuario ha iniciado
+// o no sesion y pasar la informacion a las vistas
+app.use(authController.isLoggedIn)
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
