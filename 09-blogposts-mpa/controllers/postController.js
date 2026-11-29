@@ -45,7 +45,7 @@ exports.createPost = async (req, res, next) => {
 
         // Al final, el autor del posteo sera el usuario que inicia sesion
         // Temporalmnete se isara un autor fijo
-        const author = "Alan"
+        const author = res.locals.user.name
 
         // Crear posteo
         const post = await BlogPost.create ({
@@ -64,6 +64,7 @@ exports.createPost = async (req, res, next) => {
         const validationErrors = Object.values(e.errors).map(
             err => err.message
         )
+        
         //console.log(validationErrors)
         // Guardar mensajes de error en la memoria flash
         req.flash('validationErrors', validationErrors)

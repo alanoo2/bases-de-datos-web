@@ -183,8 +183,12 @@ exports.protect = async (req, res, next) => {
         // verificar si el token JWT esta presente en la cookie
         const token = req.cookies.jwt
 
-        if (!token) // si no hay token, redirigir a main page
-            return res.redirect(303, '/')
+        if (!token){
+            // si no hay token, redirigir a main page
+            const err = new Error('No se ha encontrado la pagina')
+            err.status = 401
+            return next(err) //res.redirect(303, '/')
+        } 
 
         // verificar la validez del token JWT utilizando la 
         // palabra secreta y regresar el 'payload' decodificado
@@ -236,7 +240,8 @@ exports.isLoggedIn = async (req, res, next) => {
         const token = req.cookies.jwt
 
         if (!token) // si no hay token, redirigir a main page
-            return res.redirect(303, '/')
+            return next()
+            // return res.redirect(303, '/')
 
         // verificar la validez del token JWT utilizando la 
         // palabra secreta y regresar el 'payload' decodificado
