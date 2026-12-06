@@ -1,28 +1,39 @@
-# Bases de datos WEB (PRACTICAS)
-Este repositorio es para llevar un control de mis practicas de la materia "Bases de datos web". 
+# Bases de datos web (prácticas)
 
+Repositorio con las prácticas de la materia "Bases de datos web": Node.js, Express, MongoDB (Mongoose) y EJS.
 
+## Guía de inicio
+1. Copia `.env.example` a `.env` en las carpetas que lo requieran.
+2. Instala dependencias dentro de cada proyecto:
+   ```bash
+   npm install
+   ```
+3. Inicia el servidor:
+   ```bash
+   npm run dev
+   ```
 
-## 1. Fundamentos de JavaScript
-- En esta seccion repasamos fundamentos de programacion con el lenguaje de JavaScript.
+## Proyecto destacado
+**[/ProyectoFinal](./ProyectoFinal)**: aplicación web tipo blog de videojuegos. Los usuarios registrados pueden agregar videojuegos, que se listan en la página principal y se consultan completos por su id.
 
-## 2. Estructuras de datos, metodos, funciones y objetos.
-- En esta seccion profundizamos más en el lenguaje con sus estructuras de datos (arrays, maps), sus tipos de funciones (function, arrow, callback), diferentes tipos de metodos y la estructura de sus objetos.
+**Stack:** Node.js, Express, MongoDB (Mongoose), EJS, JWT, bcrypt
 
-## 3. Express
-- Aquí le damos un primer vistazo a Express, una libreria de JavaScript que funciona para crear una aplicacion servidor donde podemos realizar peticiones get.
+![Página principal](./screenshots/main.jpg)
 
-## 4. Renderizar HTML con express
-- Con las rutas de Express, renderiza un endpoint a cada documento html.
+- Estructura inicial generada con `express-generator`; controladores, middlewares, modelos y rutas desarrollados por mí.
+- Interfaz con Bootstrap (plantilla base) y vistas dinámicas con EJS.
+- Servidor con Express, organizado en controladores, middlewares y routers.
+- Persistencia en MongoDB con Mongoose: modelos `VideoGamesDB` y `User`.
+- Registro e inicio de sesión con contraseñas encriptadas (bcrypt) y autenticación con JWT en cookies.
+- Middleware global `isLoggedIn` que verifica si hay un JWT válido y, de ser así, activa en las vistas EJS las opciones para usuarios con sesión iniciada.
+- Middleware `protect` que bloquea rutas privadas: si no has iniciado sesión, redirige a la página principal.
 
-## 5. REST
-- Crea una API REST con Express. Con los metodos Get, Post, Patch y Delete.
-
-## 6 y 7. Base de datos Mongoose
-- Utilizamos la libreria Mongoose para conectar nuestra aplicacion a una base de datos MongoDB.
-
-## 8. EJS
-- Entramos a EJS, motor de plantillas papra Node.js que permite generar codigo HTML dinamico utilizando JavaScript clasico.
-
-## 9. EJS en practica
-- Utilizamos EJS para crear un blog son posts dinamicos, conectados a la base de datos. 
+## Prácticas
+1. **Fundamentos de JavaScript**: repaso de programación con JavaScript.
+2. **Estructuras de datos, métodos, funciones y objetos**: arrays, maps, funciones (function, arrow, callback) y estructura de objetos.
+3. **Express**: primer servidor con peticiones GET.
+4. **Renderizar HTML con Express**: un endpoint por cada documento HTML.
+5. **REST**: API REST con GET, POST, PATCH y DELETE.
+6. y 7. **Mongoose**: conexión de la aplicación a MongoDB.
+8. **EJS**: motor de plantillas para generar HTML dinámico.
+9. **EJS en práctica**: blog con posts dinámicos conectados a la base de datos.
